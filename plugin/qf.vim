@@ -81,6 +81,17 @@ function! s:GetLocListCmdsPattern() abort
     return join(l:loclist_cmds, ',')
 endfunction
 
+function! s:CloseListWindowsOnQuit() abort
+    if &filetype ==# 'qf'
+        return
+    endif
+
+    silent! lclose
+    if get(g:, 'qf_auto_quit', 1) && winnr('$') == 2 && qf#IsQfWindowOpen()
+        cclose
+    endif
+endfunction
+
 augroup qf
     autocmd!
 
@@ -107,9 +118,9 @@ augroup qf
         autocmd VimEnter * nested call qf#OpenQuickfix()
     endif
 
-    " automatically close corresponding loclist when quitting a window
+    " Close list windows on quit rather than on buffer switches.
     if exists('##QuitPre')
-        autocmd QuitPre * nested if &filetype != 'qf' | silent! lclose | endif
+        autocmd QuitPre * nested call s:CloseListWindowsOnQuit()
     endif
 augroup END
 
