@@ -351,7 +351,8 @@ Add the line below to your vimrc to change the default value:
 Value: numeric                                                               ~
 Default: 1                                                                   ~
 
-Automatically quit Vim if the quickfix window is the last window.
+Close the quickfix window when quitting the last editing window so Vim can
+complete the quit command.
 
 Add the line below to your vimrc to disable this feature:
 >
